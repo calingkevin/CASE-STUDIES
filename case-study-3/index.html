@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Member</title>
+<style>
+body{font-family:sans-serif;background:#0a0a0a;color:#fff;padding:20px;max-width:700px;margin:auto}
+h1{color:#e11d2e}
+input,button{padding:10px;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff;margin:4px 0;width:100%}
+button{background:#e11d2e;border:none;font-weight:700}
+table{width:100%;margin-top:16px;border-collapse:collapse}
+td,th{border:1px solid #333;padding:8px;font-size:14px}
+a{color:#aaa}
+</style>
+</head>
+<body>
+<a href="../">← Back</a>
+<h1>Club Member Information System</h1>
+<p>Store basic member details in one table</p>
+<input id="name" placeholder="Member Name">
+<input id="course" placeholder="Course / Year">
+<input id="role" placeholder="Role">
+<button onclick="add()">Add Member</button>
+<table><thead><tr><th>Name</th><th>Course</th><th>Role</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<script>
+let d=JSON.parse(localStorage.getItem('club')||'[]');
+function render(){document.getElementById('list').innerHTML=d.map((x,i)=>`<tr><td>${x.name}</td><td>${x.course}</td><td>${x.role}</td><td><button onclick="del(${i})">Delete</button></td></tr>`).join('')}
+function add(){d.push({name:name.value,course:course.value,role:role.value});localStorage.setItem('club',JSON.stringify(d));render()}
+function del(i){d.splice(i,1);localStorage.setItem('club',JSON.stringify(d));render()}
+render()
+</script>
+</body>
+</html>
